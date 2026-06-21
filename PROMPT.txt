@@ -1,0 +1,7 @@
+听歌的时候总在想要是有个在线的播放器能自己控制 EQ 就好了。用 React + Vite 写一个网页音乐播放器，侧重播放控制细节和音频处理。
+
+音频引擎用 Web Audio API 搭 AudioBufferSourceNode → GainNode → AnalyserNode → Destination 链路，节点参数实时调。大文件流式解码 MediaSource 扩展，预加载当前曲目缓冲完自动下载下一首。播放控制做全：播放暂停上下首、进度条拖动跳转、速度 0.5x-2x、不变调升降调、AB 循环设定段落重复、无缝 gapless 播放、切歌淡入淡出 0.5 秒。
+
+均衡器 10 段从 32Hz 到 16kHz，预设流行/摇滚/古典/爵士/电子/人声/低音增强/高音增强，自定义可保存，实时频谱图。可视化四种风格：频谱条形图、波形图、环形频谱、圆形光晕再加粒子效果。歌词解析 LRC 逐行高亮，卡拉 OK 模式按音节高亮，桌面歌词独立窗口置顶透明。
+
+播放列表管理队列、历史、收藏、智能推荐 mock、电台模式。Media Session API 对接系统媒体控件，键盘快捷键空格/方向键。IndexedDB 存元数据，localStorage 存设置，File System Access API 导入本地音乐。文件损坏自动跳过，解码失败 fallback 基础 audio 元素。UI 极简黑色风格，专辑封面大图点击展开全屏，唱片旋转动画。
