@@ -12,6 +12,8 @@ export function getAudioEngine(): AudioEngine | null {
 export function useAudioEngine() {
   const engineRef = useRef<AudioEngine | null>(null);
   const isInitialized = useRef(false);
+  const isLoadingRef = useRef(false);
+  const lastLoadedSongIdRef = useRef<string | null>(null);
 
   const {
     isPlaying,
@@ -108,31 +110,48 @@ export function useAudioEngine() {
 
   useEffect(() => {
     const engine = engineRef.current;
-    if (!engine || !currentSong?.url) return;
+    if (!engine || !currentSong?.url || isLoadingRef.current) return;
+
+    const songId = currentSong.id;
+    if (lastLoadedSongIdRef.current === songId) return;
+
+    isLoadingRef.current = true;
+    lastLoadedSongIdRef.current = songId;
 
     const loadAndPlay = async () => {
       try {
+        await engine.resumeContext();
         await engine.loadAudio(currentSong.url!);
+        isLoadingRef.current = false;
         if (isPlaying) {
           engine.play(0);
         }
       } catch (error) {
         console.error('Failed to load audio:', error);
+        isLoadingRef.current = false;
       }
     };
 
     loadAndPlay();
-  }, [currentSong?.id, currentSong?.url]);
+  }, [currentSong?.id, currentSong?.url, isPlaying]);
 
   useEffect(() => {
     const engine = engineRef.current;
     if (!engine) return;
 
-    if (isPlaying) {
-      engine.play();
-    } else {
-      engine.pause();
-    }
+    const doAction = async () => {
+      await engine.resumeContext();
+
+      if (isPlaying) {
+        if (engine.getDuration() > 0) {
+          engine.play();
+        }
+      } else {
+        engine.pause();
+      }
+    };
+
+    doAction();
   }, [isPlaying]);
 
   useEffect(() => {
@@ -164,17 +183,15 @@ export function useAudioEngine() {
     return engineRef.current?.getTimeDomainData() || new Uint8Array(0);
   }, []);
 
-  const loadAudioFile = useCallback(async (file: File) => {
+  const loadAudioFile = useCallback(async (file: File): Promise<number> => {
     const engine = engineRef.current;
-    if (!engine) return;
+    if (!engine) throw new Error('Audio engine not initialized');
 
-    try {
-      await engine.loadFromFile(file);
-      engine.play(0);
-      usePlayerStore.setState({ isPlaying: true });
-    } catch (error) {
-      console.error('Failed to load file:', error);
-    }
+    await engine.resumeContext();
+    const duration = await engine.loadFromFile(file);
+    engine.play(0);
+    usePlayerStore.setState({ isPlaying: true });
+    return duration;
   }, []);
 
   return {

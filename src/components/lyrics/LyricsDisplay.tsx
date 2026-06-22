@@ -3,7 +3,6 @@ import { usePlayerStore } from '../../stores/playerStore';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { parseLRC, findCurrentLyricIndex, findCurrentSyllableIndex, generateSimpleLRC } from '../../utils/lrc/lrcParser';
 import { LyricLine } from '../../types/lyrics';
-import { sampleLrc } from '../../mock/songs';
 
 export function LyricsDisplay() {
   const { currentTime, currentSong } = usePlayerStore();

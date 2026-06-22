@@ -100,7 +100,7 @@ export class AudioEngine {
     }
   }
 
-  async loadFromFile(file: File): Promise<void> {
+  async loadFromFile(file: File): Promise<number> {
     if (!this.audioContext) {
       await this.init();
     }
@@ -108,11 +108,18 @@ export class AudioEngine {
     try {
       const arrayBuffer = await file.arrayBuffer();
       this.audioBuffer = await this.audioContext!.decodeAudioData(arrayBuffer);
-
-      this.options.onLoaded?.(this.audioBuffer.duration);
+      const duration = this.audioBuffer.duration;
+      this.options.onLoaded?.(duration);
+      return duration;
     } catch (error) {
       this.options.onError?.(error as Error);
       throw error;
+    }
+  }
+
+  async resumeContext(): Promise<void> {
+    if (this.audioContext && this.audioContext.state === 'suspended') {
+      await this.audioContext.resume();
     }
   }
 
