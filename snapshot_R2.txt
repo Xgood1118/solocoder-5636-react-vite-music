@@ -1,0 +1,27 @@
+uid=10_0 RootWebArea "Sonic Player - 音乐播放器" url="http://localhost:5173/"
+  uid=10_1 banner
+    uid=10_2 heading "Sonic Player" level="1"
+    uid=10_3 button "桌面歌词"
+    uid=10_4 StaticText "导入音乐"
+  uid=10_5 main
+    uid=10_6 image "Midnight Dreams" url="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=abstract%20album%20cover%20purple%20neon%20circle%20dark%20background&image_size=square_hd"
+    uid=10_7 heading "Midnight Dreams" level="2"
+    uid=10_8 StaticText "Aurora Nights"
+    uid=10_9 StaticText "Ethereal Waves"
+    uid=10_10 button "频谱"
+    uid=10_11 button "波形"
+    uid=10_12 button "环形"
+    uid=10_13 button "粒子"
+    uid=10_14 button "歌词" focusable focused
+    uid=10_15 StaticText "00:00"
+    uid=10_16 StaticText "04:05"
+    uid=10_17 button
+    uid=10_18 button
+    uid=10_19 button
+    uid=10_20 button
+    uid=10_21 button
+    uid=10_22 button
+    uid=10_23 button
+    uid=10_24 button
+    uid=10_25 button
+    uid=10_26 slider orientation="horizontal" value="0.699999988079071" valuemax="1" valuemin="0" valuetext=""

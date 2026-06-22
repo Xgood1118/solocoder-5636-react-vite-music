@@ -88,6 +88,9 @@ export class AudioEngine {
       await this.init();
     }
 
+    this.stop();
+    this.pauseTime = 0;
+
     try {
       const response = await fetch(url);
       const arrayBuffer = await response.arrayBuffer();
@@ -104,6 +107,9 @@ export class AudioEngine {
     if (!this.audioContext) {
       await this.init();
     }
+
+    this.stop();
+    this.pauseTime = 0;
 
     try {
       const arrayBuffer = await file.arrayBuffer();

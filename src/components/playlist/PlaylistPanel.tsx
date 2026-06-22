@@ -42,9 +42,18 @@ export function PlaylistPanel() {
 
   const handleSongClick = (song: Song, index: number) => {
     if (currentTab === 'queue' || currentTab === 'favorites') {
-      if (playlist.length === 0) {
-        setPlaylist([song]);
+      let targetPlaylist = [...playlist];
+      let targetIndex = targetPlaylist.findIndex(s => s.id === song.id);
+
+      if (targetIndex === -1) {
+        targetPlaylist.push(song);
+        targetIndex = targetPlaylist.length - 1;
+        setPlaylist(targetPlaylist);
       }
+
+      usePlayerStore.setState({
+        currentIndex: targetIndex,
+      });
       setSong(song);
       usePlayerStore.setState({ isPlaying: true });
     } else {

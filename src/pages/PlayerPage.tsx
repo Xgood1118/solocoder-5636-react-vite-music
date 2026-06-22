@@ -262,7 +262,6 @@ export function PlayerPage() {
 
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        let duration = 0;
         const blobUrl = URL.createObjectURL(file);
 
         const song: Song = {
@@ -292,11 +291,12 @@ export function PlayerPage() {
 
       if (firstNewSong) {
         try {
-          setSong(firstNewSong);
-          usePlayerStore.setState({ currentIndex: currentPlaylist.length - files.length });
+          const firstIndex = currentPlaylist.length - files.length;
+          usePlayerStore.setState({ currentIndex: firstIndex });
 
           if (files.length > 0) {
-            const duration = await loadAudioFile(files[0]);
+            const duration = await loadAudioFile(files[0], firstNewSong.id);
+            setSong(firstNewSong);
 
             const updatedPlaylist = usePlayerStore.getState().playlist.map(s =>
               s.id === firstNewSong!.id ? { ...s, duration } : s
@@ -307,6 +307,8 @@ export function PlayerPage() {
             if (first) {
               setSong(first);
             }
+          } else {
+            setSong(firstNewSong);
           }
         } catch (err) {
           console.error('Failed to play imported file:', err);
